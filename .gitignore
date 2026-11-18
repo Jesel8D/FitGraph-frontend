@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.db

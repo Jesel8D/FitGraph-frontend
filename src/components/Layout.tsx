@@ -1,0 +1,13 @@
+import type {ReactNode} from 'react';
+import {Activity,BookOpen,ChevronDown,CircleHelp,Dumbbell,Layers3,LayoutDashboard,Plus,Users,ClipboardList} from 'lucide-react';
+import type {User} from '../api';
+export type Page='dashboard'|'users'|'routines'|'exercises'|'register'|'history';
+const nav:{id:Page;label:string;icon:typeof Activity}[]=[{id:'dashboard',label:'Inicio',icon:LayoutDashboard},{id:'routines',label:'Rutinas',icon:Layers3},{id:'exercises',label:'Ejercicios',icon:Dumbbell},{id:'register',label:'Registrar',icon:Plus},{id:'history',label:'Historial',icon:ClipboardList},{id:'users',label:'Usuarios',icon:Users}];
+export function Layout({page,onNavigate,users,user,onSelect,children}:{page:Page;onNavigate:(p:Page)=>void;users:User[];user:User|null;onSelect:(id:string)=>void;children:ReactNode}){
+ return <div className="shell"><aside className="sidebar"><button className="brand" onClick={()=>onNavigate('dashboard')} aria-label="FitGraph, ir al inicio"><span className="brand-mark"><Activity size={23} strokeWidth={2.6}/></span><span><b>fitgraph</b><small>TRAINING SPACE</small></span></button>
+ <div className="nav-label">TU ESPACIO</div><nav aria-label="Navegación principal">{nav.map(({id,label,icon:Icon})=><button key={id} className={`nav-item ${page===id?'active':''}`} onClick={()=>onNavigate(id)} aria-current={page===id?'page':undefined}><Icon size={18}/><span>{label}</span>{page===id&&<span className="nav-indicator"/>}</button>)}</nav>
+ <div className="side-bottom"><div className="side-note"><span className="side-note-icon"><BookOpen size={16}/></span><div><strong>Tu espacio de entrenamiento.</strong><p>Explora tus rutinas y registra cada sesión a tu ritmo.</p></div></div><div className="side-foot"><CircleHelp size={15}/> Entorno de demostración</div></div></aside>
+ <div className="main-column"><header className="topbar"><div className="topbar-breadcrumb"><span>MI ESPACIO</span><span className="crumb-divider">/</span><b>{page==='dashboard'?'Inicio':nav.find(n=>n.id===page)?.label||'Registrar'}</b></div><div className="topbar-right"><div className="profile-select"><span className="avatar">{user?.alias.slice(0,1).toUpperCase()||'—'}</span><label><small>USUARIO DE DEMO</small><select aria-label="Usuario de demostración" value={user?.id||''} onChange={e=>onSelect(e.target.value)}><option value="" disabled>Seleccionar usuario</option>{users.filter(u=>u.activo).map(u=><option key={u.id} value={u.id}>{u.alias}</option>)}</select></label><ChevronDown size={14}/></div></div></header>
+ <main className="content">{children}</main><footer className="main-footer"><span>FITGRAPH <b>3.0</b> · PROTOTIPO ACADÉMICO LOCAL</span><span>Datos de demostración · Sin autenticación</span></footer></div>
+ </div>
+}
